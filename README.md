@@ -1,119 +1,122 @@
-# Organizador de Arquivos
+# File Organizer
 
 [![Tests](https://github.com/felipedev-ti/organizador-arquivos/actions/workflows/tests.yml/badge.svg)](https://github.com/felipedev-ti/organizador-arquivos/actions/workflows/tests.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/github/license/felipedev-ti/organizador-arquivos)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/felipedev-ti/organizador-arquivos)](https://github.com/felipedev-ti/organizador-arquivos/releases)
 
-Ferramenta de linha de comando que organiza os arquivos de uma pasta (como o Downloads) em subpastas por categoria. Feita em **Python puro**, usando apenas a biblioteca padrão, sem nenhuma dependência externa.
+🇧🇷 [Leia em português](README.pt-BR.md)
 
-## Por que ele é seguro
+A command-line tool that organizes the files of a folder (such as Downloads) into subfolders by category. Written in **pure Python**, using only the standard library, with no external dependencies.
 
-- **Simula por padrão:** sem a opção `--executar`, ele só mostra o que faria e não move nada.
-- **Nunca sobrescreve:** se já existir `foto.jpg` no destino, o novo arquivo vira `foto (1).jpg`.
-- **Não mexe em subpastas** nem em arquivos ocultos, temporários (`.crdownload`, `.part`, `.tmp`) ou de sistema.
+## Why it is safe
 
-## Requisitos
+- **Dry run by default:** without `--execute`, it only shows what it would do and moves nothing.
+- **Never overwrites:** if `photo.jpg` already exists at the destination, the new file becomes `photo (1).jpg`.
+- **Leaves alone** subfolders, hidden files, temporary files (`.crdownload`, `.part`, `.tmp`) and system files.
 
-- Python 3.10 ou superior
-- Nenhuma instalação de pacotes
+## Requirements
 
-## Como usar
+- Python 3.10 or newer
+- No packages to install
 
-Clone o repositório e, na pasta do projeto, informe onde está o código:
+## Usage
+
+Clone the repository and, from the project folder, tell Python where the code is:
 
 ```powershell
 # Windows (PowerShell)
 $env:PYTHONPATH = "src"
-python -m organizador "$env:USERPROFILE\Downloads"
+python -m organizer "$env:USERPROFILE\Downloads"
 ```
 
 ```bash
 # Linux / macOS
-PYTHONPATH=src python3 -m organizador ~/Downloads
+PYTHONPATH=src python3 -m organizer ~/Downloads
 ```
 
-### Opções
+### Options
 
-| Opção | O que faz |
+| Option | What it does |
 |---|---|
-| `pasta` | Pasta a organizar (obrigatório) |
-| `--executar` | Move os arquivos de verdade (sem ela, apenas simula) |
-| `--por-data` | Cria subpastas `ano/mês` dentro de cada categoria |
-| `--version` | Mostra a versão |
+| `folder` | Folder to organize (required) |
+| `--execute` | Actually moves the files (without it, only simulates) |
+| `--by-date` | Creates `year/month` subfolders inside each category |
+| `--version` | Shows the version |
 
-### Exemplo de saída
+### Example output
 
 ```
-Modo: SIMULAÇÃO (nada será movido)
-Pasta: C:\Users\voce\Downloads
+Mode: DRY RUN (nothing will be moved)
+Folder: C:\Users\you\Downloads
 
-  foto.jpg  ->  Imagens\foto.jpg
-  relatorio.pdf  ->  Documentos\relatorio.pdf
-  setup.exe  ->  Programas\setup.exe
-  backup.zip  ->  Compactados\backup.zip
+  photo.jpg  ->  Images\photo.jpg
+  report.pdf  ->  Documents\report.pdf
+  setup.exe  ->  Programs\setup.exe
+  backup.zip  ->  Archives\backup.zip
 
-Resumo:
-  Compactados  1
-  Documentos   1
-  Imagens      1
-  Programas    1
+Summary:
+  Archives     1
+  Documents    1
+  Images       1
+  Programs     1
   Total        4
 
-Use --executar para aplicar.
+Use --execute to apply.
 ```
 
-Para aplicar de verdade:
+To apply for real:
 
 ```powershell
-python -m organizador "$env:USERPROFILE\Downloads" --executar
+python -m organizer "$env:USERPROFILE\Downloads" --execute
 ```
 
-## Categorias
+## Categories
 
-| Categoria | Extensões |
+| Category | Extensions |
 |---|---|
-| Imagens | jpg, jpeg, png, gif, bmp, webp, svg |
-| Documentos | pdf, doc, docx, txt, odt, xls, xlsx, ppt, pptx, csv |
+| Images | jpg, jpeg, png, gif, bmp, webp, svg |
+| Documents | pdf, doc, docx, txt, odt, xls, xlsx, ppt, pptx, csv |
 | Videos | mp4, mkv, avi, mov, wmv |
 | Audio | mp3, wav, flac, ogg, m4a |
-| Compactados | zip, rar, 7z, tar, gz |
-| Codigo | py, c, cpp, h, java, js, ts, html, css, json |
-| Programas | exe, msi, msix, appx |
-| Outros | qualquer outra extensão |
+| Archives | zip, rar, 7z, tar, gz |
+| Code | py, c, cpp, h, java, js, ts, html, css, json |
+| Programs | exe, msi, msix, appx |
+| Other | any other extension |
 
-## Como o código está organizado
+## How the code is organized
 
 ```
-src/organizador/
-├── categorias.py    # extensão -> categoria
-├── organizador.py   # planejar, executar e resumir a movimentação
-├── cli.py           # argumentos e saída no terminal
-└── __main__.py      # permite rodar com python -m organizador
-tests/               # testes com unittest
+src/organizer/
+├── categories.py    # extension -> category
+├── organizer.py     # plan, execute and summarize the moves
+├── cli.py           # arguments and terminal output
+└── __main__.py      # allows python -m organizer
+tests/               # tests with unittest
 ```
 
-**Decisão de projeto:** o programa separa *planejar* de *executar*. `planejar()` apenas lê o disco e devolve uma lista de movimentos imutáveis (`dataclass(frozen=True)`); só `executar()` altera arquivos. É isso que torna a simulação confiável: o plano mostrado é exatamente o que será aplicado.
+**Design decision:** the program separates *planning* from *executing*. `plan()` only reads the disk and returns a list of immutable moves (`dataclass(frozen=True)`); only `execute()` changes files. This is what makes the dry run trustworthy: the plan shown is exactly the plan applied.
 
-## Testes
+## Tests
 
 ```powershell
 $env:PYTHONPATH = "src"
 python -m unittest discover -s tests -v
 ```
 
-Os testes usam pastas temporárias e não tocam em nenhum arquivo seu.
+The tests use temporary folders and never touch your real files.
 
-## Biblioteca padrão utilizada
+## Standard library modules used
 
 `pathlib`, `shutil`, `argparse`, `dataclasses`, `collections`, `datetime`, `unittest`, `tempfile`
 
-## Próximas versões
+## Roadmap
 
-- [ ] 1.1: histórico de movimentações e `--desfazer`
-- [ ] 1.1: categorias personalizáveis por arquivo JSON
-- [ ] Opção para organizar subpastas recursivamente
+- [x] Code, CLI messages and documentation in English
+- [ ] Move history and `--undo`
+- [ ] Customizable categories through a JSON file
+- [ ] Option to organize subfolders recursively
 
-## Licença
+## License
 
-MIT. Veja o arquivo [LICENSE](LICENSE).
+MIT. See the [LICENSE](LICENSE) file.
