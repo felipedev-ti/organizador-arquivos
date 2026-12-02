@@ -1,5 +1,10 @@
 # Organizador de Arquivos
 
+[![Tests](https://github.com/felipedev-ti/organizador-arquivos/actions/workflows/tests.yml/badge.svg)](https://github.com/felipedev-ti/organizador-arquivos/actions/workflows/tests.yml)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/github/license/felipedev-ti/organizador-arquivos)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/felipedev-ti/organizador-arquivos)](https://github.com/felipedev-ti/organizador-arquivos/releases)
+
 Ferramenta de linha de comando que organiza os arquivos de uma pasta (como o Downloads) em subpastas por categoria. Feita em **Python puro**, usando apenas a biblioteca padrão, sem nenhuma dependência externa.
 
 ## Por que ele é seguro
